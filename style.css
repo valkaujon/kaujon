@@ -1,0 +1,643 @@
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #111111;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+:root {
+  --cor-fundo: #111111;
+  --cor-secundaria: #1c1c1c;
+  --cor-amarelo: #ffcc00;
+  --cor-texto: #ffffff;
+  --cor-texto-secundario: #cccccc;
+}
+
+/* =========================================
+   2. HEADER E NAVEGAÇÃO
+========================================= */
+
+header {
+  background-color: var(--cor-secundaria);
+  padding: 10px 20px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 70px;
+  gap: 20px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hero-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+}
+
+.profissao {
+  font-size: 18px;
+}
+
+.nome-profissao {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 8px;
+}
+
+.logo {
+  color: rgb(81, 177, 236);
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.informacoes-horario {
+  display: flex;
+  flex-direction: column;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.menu-lista {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 25px;
+}
+
+.menu-lista a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.menu-lista a:hover {
+  color: var(--cor-amarelo);
+}
+
+.botao-menu {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.botao-menu span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 5px 0;
+  background-color: var(--cor-amarelo);
+  border-radius: 3px;
+}
+
+/* =========================================
+   3. BANNER PRINCIPAL E CARROSSEL
+========================================= */
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.banner-imagens {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.banner-imagens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.banner-imagens img.ativa {
+  opacity: 1;
+}
+
+/* Camada escura sobre as fotografias */
+
+.banner-imagens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.banner h1 {
+  color: #ffcc00;
+  font-size: 50px;
+  font-weight: 900;
+  text-shadow:
+    2px 2px 0 #3d2d00,
+    4px 5px 0 #211800,
+    6px 7px 8px rgba(0, 0, 0, 1),
+    0 0 3px rgba(255, 204, 0, 0.1);
+}
+
+.banner h2 {
+  font-size: 28px;
+  max-width: 800px;
+  margin-bottom: 15px;
+}
+
+.banner p {
+  color: var(--cor-texto-secundario);
+  font-size: 17px;
+  max-width: 750px;
+  margin-bottom: 30px;
+}
+
+.botao-orcamento {
+  display: inline-block;
+  background-color: var(--cor-amarelo);
+  color: #111111;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 14px 28px;
+  border-radius: 5px;
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
+}
+
+.botao-orcamento:hover {
+  background-color: #e6b800;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   4. SEÇÃO DE SERVIÇOS
+========================================= */
+
+#servicos {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#servicos h2 {
+  color: var(--cor-amarelo);
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.servico-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  max-width: 450px;
+  min-height: 190px;
+  background-color: var(--cor-secundaria);
+  border: 1px solid #333333;
+  border-radius: 8px;
+  padding: 30px;
+  margin: 10px;
+  text-align: left;
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+
+.servico-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cor-amarelo);
+}
+
+.servico-card h3 {
+  color: var(--cor-amarelo);
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.servico-card p {
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+}
+
+/* =========================================
+   5. GALERIA DE TRABALHOS
+========================================= */
+
+#galeria {
+  padding: 80px 20px;
+  background-color: var(--cor-secundaria);
+  text-align: center;
+}
+
+#galeria h2 {
+  color: var(--cor-amarelo);
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.galeria-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.galeria-container img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* =========================================
+   6. SEÇÃO SOBRE
+========================================= */
+
+#sobre {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#sobre h2 {
+  color: var(--cor-amarelo);
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+#sobre p {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--cor-texto-secundario);
+  font-size: 17px;
+}
+
+/* =========================================
+   7. SEÇÃO DE CONTATO
+========================================= */
+
+#contato {
+  padding: 80px 20px;
+  background-color: var(--cor-secundaria);
+  text-align: center;
+}
+
+#contato h2 {
+  color: var(--cor-amarelo);
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+#contato p {
+  max-width: 750px;
+  margin: 0 auto 30px;
+  color: var(--cor-texto-secundario);
+}
+
+.dados-contato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.dados-contato a {
+  color: var(--cor-amarelo);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.dados-contato a:hover {
+  color: #ffffff;
+}
+
+/* =========================================
+   8. RODAPÉ
+========================================= */
+
+footer {
+  background-color: #080808;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-info h2 {
+  color: var(--cor-amarelo);
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.footer-info p {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.copyright {
+  margin-top: 25px;
+  border-top: 1px solid #333333;
+  padding-top: 20px;
+}
+
+/* PAINEL INFORMATIVO */
+
+.painel-informativo {
+  padding: 10px 30px 40px;
+  background-color: #111111;
+}
+
+.painel-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 25px 25px;
+  background-color: #111111;
+  border-radius: 12px;
+  color: #fff;
+  border: none;
+  box-shadow: none;
+}
+
+.painel-cabecalho {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.painel-cabecalho span {
+  color: #38bdf8;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.painel-cabecalho h2 {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.painel-conteudo {
+  text-align: center;
+  padding: 25px 15px;
+  border-top: 1px solid #45515d;
+}
+
+.categoria {
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.titulo-curiosidade {
+  margin: 15px 0;
+  font-size: 22px;
+}
+
+.texto-curiosidade {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* =========================================
+   9. RESPONSIVIDADE PARA TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: nowrap;
+  }
+
+  .galeria-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-lista {
+    gap: 10px;
+  }
+}
+
+.painel-conteudo {
+  transition: opacity 0.4s ease;
+}
+
+.painel-conteudo.fade-out {
+  opacity: 0;
+}
+
+.painel-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.indicador-ligado {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .painel-informativo {
+    padding: 30px 15px;
+  }
+
+  .painel-container {
+    padding: 20px;
+  }
+
+  .painel-cabecalho h2 {
+    font-size: 21px;
+  }
+
+  .titulo-curiosidade {
+    font-size: 19px;
+  }
+
+  .texto-curiosidade {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   10. RESPONSIVIDADE PARA CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+  header {
+    padding: 10px 15px;
+  }
+
+  nav {
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .botao-menu {
+    display: block;
+  }
+
+  .menu-lista {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .menu-lista.active {
+    display: flex;
+  }
+
+  .banner {
+    min-height: 500px;
+    padding: 40px 20px;
+  }
+
+  .banner h1 {
+    font-size: 38px;
+  }
+
+  .banner h2 {
+    font-size: 22px;
+  }
+
+  .banner p {
+    font-size: 15px;
+  }
+
+  #servicos,
+  #galeria,
+  #sobre,
+  #contato {
+    padding: 60px 15px;
+  }
+
+  #servicos h2,
+  #galeria h2,
+  #sobre h2,
+  #contato h2 {
+    font-size: 27px;
+  }
+
+  .servico-card {
+    margin: 10px 0;
+    padding: 25px;
+  }
+
+  .galeria-container {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-container img {
+    height: 230px;
+  }
+
+  /* =========================================
+   11. BOTÃO VOLTAR AO TOPO
+========================================= */
+
+  .voltar-topo {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: #17212b;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .informacoes-horario {
+    display: flex;
+    flex-direction: column;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: auto;
+  }
+}
+@media (max-width: 480px) {
+  .painel-informativo {
+    padding: 20px 12px;
+  }
+
+  .painel-container {
+    padding: 18px 14px;
+    border-radius: 8px;
+  }
+
+  .painel-cabecalho {
+    margin-bottom: 18px;
+  }
+
+  .painel-cabecalho h2 {
+    font-size: 19px;
+  }
+
+  .painel-conteudo {
+    padding: 20px 5px;
+  }
+
+  .titulo-curiosidade {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .texto-curiosidade {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
